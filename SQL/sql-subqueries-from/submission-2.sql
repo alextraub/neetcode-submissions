@@ -1,0 +1,30 @@
+CREATE TABLE employees (
+    id INTEGER PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
+    name TEXT,
+    salary INTEGER,
+    department TEXT
+);
+
+INSERT INTO employees (name, salary, department) VALUES
+  ('Alice', 50000, 'marketing'),
+  ('Bob', 60000, 'marketing'),
+  ('Charlie', 55000, 'marketing'),
+  ('David', 65000, 'marketing'),
+  ('Eve', 70000, 'finance'),
+  ('Frank', 52000, 'finance'),
+  ('Grace', 58000, 'finance'),
+  ('Hank', 62000, 'finance');
+-- Do not modify above this line. --
+
+
+SELECT
+    e.name as name, e.salary as salary
+FROM employees e
+JOIN (SELECT
+    AVG(salary) as avg_sal
+    FROM employees WHERE department = 'marketing'
+) AS av ON e.salary < av.avg_sal AND e.department = 'marketing'
+ORDER BY e.salary ASC;
+
+
+
